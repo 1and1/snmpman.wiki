@@ -43,3 +43,27 @@ Name | Default | Description
 `maximum` | 2147483647 | The maximum number that can be returned. Might not be less than zero.
 `minimumStep` | -1 | The minimal number by which this variable should be incremented. This value might be negative.
 `maximumStep` | 1 | The maximal number by which this variable should be incremented. The actual value by which this Counter will be incremented will be picked randomly in the range of the minimum and maximum step. This value might be negative.
+
+## CommunityIndexCounter32Modifier
+Modifies `Counter32` values. But this modifier is different from the modifier mentioned above, because it manipulates the value depending on the SNMP community context. 
+
+Name | Description
+--- | ---
+Key | SNMP community context (e.g. a Vlan ID)
+Value | New return value
+
+See the following Example: 
+```
+  - oid: ".1.3.6.1.2.1.17.2.4.0"
+    class: "com.oneandone.snmpman.configuration.modifier.CommunityIndexCounter32Modifier"
+    properties:
+      42: 150
+      9: 120
+```
+Here the Vlan ID 42 is mapped to the value 150 and the 9 to 120. 
+The Vlan IDs have to be specified in the device configuration as well, see: 
+```
+vlans:
+  - 42
+  - 9
+```
