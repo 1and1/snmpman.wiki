@@ -22,6 +22,12 @@ ip | - | The IP the agent should bind to
 port | - | The port the agent should run on
 community | public | The SNMPv2c community
 
+# How to get walk dumps
+
+Walk dumps can be created with the help of the "snmpwalk" command:
+
+    snmpwalk -On -v2c -cPUBLIC 172.20.1.1 > my-dump
+
 # Device configuration
 A device has a name and a list of variable modifiers and might look like the following example:
 
